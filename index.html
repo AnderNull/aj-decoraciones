@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AJ Decoraciones y Montajes</title>
+<meta name="claude:search" content="Página web de un negocio de decoración con globos en Medellín. Abre con un arco de globos en 3D que el visitante cruza al bajar, cambia de colores y revienta con un toque. Muestra fotos de montajes reales, figuras en globoflexia, servicios y un cotizador que arma el mensaje de WhatsApp. Sitio de una sola página, portafolio y landing de fiestas y eventos.">
+<meta name="description" content="Arcos, figuras y montajes con globos en Medellín. Mira trabajos reales y cotiza por WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Unbounded:wght@300;500;600&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="skip" href="#trabajos">Ir a los trabajos</a>
+
+<header id="top">
+  <a class="logo" href="#inicio"><b>AJ</b><span>Decoraciones y Montajes</span></a>
+  <nav aria-label="Secciones">
+    <a href="#trabajos">Trabajos</a><a href="#figuras">Figuras</a><a href="#servicios">Servicios</a>
+  </nav>
+  <a class="btn small" href="#cotizar">Cotizar</a>
+</header>
+
+<main>
+<section id="inicio">
+  <div class="stage">
+    <figure class="door"><img src="img/cromo.jpg" alt="Arco de globos azules y plateados con manguera de luz LED y estrella metalizada" width="906" height="906"><figcaption>Azul, cromo y luz LED. Este ya lo montamos.</figcaption></figure>
+    <canvas id="arco" aria-hidden="true"></canvas>
+    <div class="intro">
+      <h1>Tu fiesta entra por aquí</h1>
+      <p>Arcos, figuras y montajes con globos en Medellín.</p>
+      <div class="row"><a class="btn" href="#cotizar">Cotizar mi fiesta</a></div>
+    </div>
+    <div class="pal" id="palHero" role="group" aria-label="Colores del arco"></div>
+  </div>
+</section>
+
+<section id="trabajos">
+  <svg id="led" aria-hidden="true"><path class="halo"/><path class="halo in"/><path class="core"/></svg>
+  <div class="head"><h2>Montajes que ya hicimos</h2><p>Todo lo que ves aquí lo armamos nosotros. Toca uno para pedir algo parecido, con sus mismos colores.</p></div>
+  <div class="works" id="works"></div>
+</section>
+
+<section id="figuras">
+  <div class="dragon"><img src="img/dragon.jpg" alt="Dragón verde hecho con globos, con la boca abierta, dientes blancos y cuernos rojos" loading="lazy" width="906" height="906"></div>
+  <div class="ftext">
+    <h2>Un dragón también se puede inflar</h2>
+    <p>Además de arcos, hacemos figuras grandes en globoflexia: globo por globo, hasta que tienen dientes, costillas y cara. Dinos el personaje o mándanos un dibujo.</p>
+    <a class="btn" href="#cotizar" data-que="Figura en globoflexia">Pedir una figura</a>
+  </div>
+  <figure class="f1"><img src="img/esqueleto.jpg" alt="Esqueleto de globos blancos montado en una bicicleta azul" loading="lazy" width="906" height="906"><figcaption>Esqueleto en bicicleta</figcaption></figure>
+  <figure class="f2"><img src="img/cabeza.jpg" alt="Cabeza de dragón naranja con cuernos negros junto a globos rojos" loading="lazy" width="509" height="906"><figcaption>Cabeza de dragón para un desfile escolar</figcaption></figure>
+  <figure class="f3"><img src="img/perritos.jpg" alt="Perrito hecho con globos beige, blancos y negros" loading="lazy" width="906" height="906"><figcaption>Perrito para un cumpleaños</figcaption></figure>
+</section>
+
+<section id="servicios">
+  <h2>Qué podemos montar</h2>
+  <ul id="serv"></ul>
+  <p class="occ">Para cumpleaños, quince años, bodas, aniversarios, sorpresas en casa, Halloween y actos de colegio.</p>
+  <img id="peek" alt="" aria-hidden="true">
+</section>
+
+<section id="equipo">
+  <figure><img src="img/doble.jpg" alt="Integrante del equipo, de espaldas y con la camiseta de AJ, terminando un arco pastel con los números 30 y 7" loading="lazy" width="679" height="906"></figure>
+  <div>
+    <h2>Un 30 y un 7 en la misma puerta</h2>
+    <p>Dos cumpleaños, dos gustos y una sola entrada: rosados y dorado a la izquierda, azules a la derecha. Eso es lo que hacemos: miramos tu espacio, escuchamos lo que celebras y lo volvemos globos.</p>
+    <p>Somos Alejandro y Juan David. Escríbenos directo y hablamos de tu montaje.</p>
+  </div>
+</section>
+
+<section id="cotizar">
+  <div class="qform">
+    <h2>Cuéntanos qué celebras</h2>
+    <p>Llena lo que sepas. El mensaje se arma solo y lo envías por WhatsApp.</p>
+    <form id="f" autocomplete="off">
+      <label for="ocasion">Ocasión<select id="ocasion"><option>Cumpleaños</option><option>Quince años</option><option>Boda</option><option>Aniversario o sorpresa</option><option>Halloween</option><option>Evento de colegio</option><option>Evento de empresa</option><option>Otra celebración</option></select></label>
+      <label for="que">Qué te gustaría<select id="que"></select></label>
+      <label for="fecha">Fecha<input id="fecha" type="date"></label>
+      <label for="lugar">Barrio o municipio<input id="lugar" type="text" maxlength="60" placeholder="Laureles, Envigado…"></label>
+      <fieldset><legend>Colores</legend><div class="pal" id="palForm"></div></fieldset>
+      <label class="wide" for="nota">Algo más<textarea id="nota" rows="2" maxlength="300" placeholder="Tema, edad, tamaño del espacio…"></textarea></label>
+    </form>
+  </div>
+  <div class="chat">
+    <div class="bubble"><p id="msg"></p></div>
+    <a class="btn wa" id="wa1" href="https://wa.me/573164255966">Enviar a Juan David</a>
+    <a class="btn line" id="wa2" href="https://wa.me/573168318432">Enviar a Alejandro</a>
+    <button class="link" id="copy" type="button">Copiar el mensaje</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <p class="big">AJ Decoraciones y Montajes</p>
+  <div>
+    <p>Juan David<br><a href="https://wa.me/573164255966">316 425 5966</a></p>
+    <p>Alejandro<br><a href="https://wa.me/573168318432">316 831 8432</a></p>
+    <p>Síguenos<br><a href="https://www.instagram.com/ajdecoracionesymontajes/">Instagram</a><br><a href="https://www.facebook.com/profile.php?id=100058739185188">Facebook</a></p>
+    <p>Medellín, Antioquia<br>Colombia</p>
+  </div>
+</footer>
+
+<script src="three.min.js"></script>
+<script src="datos.js"></script>
+<script src="arco.js"></script>
+<script src="pagina.js"></script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
